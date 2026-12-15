@@ -131,22 +131,35 @@ def test_traditional_extractor_contract_and_discrimination() -> None:
     intra, inter = _mean_intra_inter_similarity(vectors_by_class)
     assert intra > inter + 0.15
 
-    # Consultas externas (RF08): top-1 deve recuperar a classe correta
+    # Regressão: todas as 20 imagens da mini-base devem recuperar 5/5 da mesma classe no top-5
+    all_indexed = [
+        (vec, label)
+        for label, vecs in vectors_by_class.items()
+        for vec in vecs
+    ]
+    for label, vecs in vectors_by_class.items():
+        for q_vec in vecs:
+            top5 = sorted(
+                ((float(np.dot(q_vec, vec)), lbl) for vec, lbl in all_indexed),
+                key=lambda item: item[0],
+                reverse=True,
+            )[:5]
+            assert sum(1 for _, lbl in top5 if lbl == label) == 5
+
+    # Consultas externas (RF08): top-1 e top-5 devem recuperar a classe correta
     queries = _smoke_query_images()
     assert len(queries) == 4
     hits = 0
     for expected_label, q_path in queries.items():
         q_vec = extractor.extract_from_bytes(q_path.read_bytes()).vector
-        best_label = max(
-            (
-                (float(np.dot(q_vec, vec)), label)
-                for label, vecs in vectors_by_class.items()
-                for vec in vecs
-            ),
+        ranked = sorted(
+            ((float(np.dot(q_vec, vec)), label) for vec, label in all_indexed),
             key=lambda item: item[0],
-        )[1]
-        if best_label == expected_label:
+            reverse=True,
+        )
+        if ranked[0][1] == expected_label:
             hits += 1
+        assert sum(1 for _, lbl in ranked[:5] if lbl == expected_label) == 5
     assert hits == 4
 
 

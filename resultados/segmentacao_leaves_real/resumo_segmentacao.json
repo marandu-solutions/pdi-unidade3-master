@@ -1,0 +1,79 @@
+{
+  "total_imagens": 44,
+  "fallback_count": 0,
+  "fallback_rate": 0.0,
+  "iou_media": 0.2213,
+  "iou_mediana": 0.2056,
+  "iou_iqr": 0.1827,
+  "iou_min": 0.0009,
+  "iou_max": 0.6702,
+  "dice_media": 0.3375,
+  "dice_mediana": 0.3411,
+  "dice_iqr": 0.2497,
+  "precisao_media": 0.2595,
+  "revocacao_media": 0.5947,
+  "piores_3": [
+    {
+      "imagem": "IMG_20250811_090005.jpg",
+      "metodo": "lab_border_otsu_morph",
+      "iou": 0.000938,
+      "dice": 0.001875,
+      "precisao_pixel": 0.002524,
+      "revocacao_pixel": 0.001491,
+      "fg_ratio_pred": 0.112834,
+      "fg_ratio_gt": 0.191004
+    },
+    {
+      "imagem": "IMG_20250811_091401.jpg",
+      "metodo": "lab_border_otsu_morph",
+      "iou": 0.001026,
+      "dice": 0.002049,
+      "precisao_pixel": 0.003017,
+      "revocacao_pixel": 0.001552,
+      "fg_ratio_pred": 0.136576,
+      "fg_ratio_gt": 0.265477
+    },
+    {
+      "imagem": "IMG_20250811_090035.jpg",
+      "metodo": "lab_border_otsu_morph",
+      "iou": 0.002873,
+      "dice": 0.00573,
+      "precisao_pixel": 0.005707,
+      "revocacao_pixel": 0.005754,
+      "fg_ratio_pred": 0.093582,
+      "fg_ratio_gt": 0.092819
+    }
+  ],
+  "melhores_3": [
+    {
+      "imagem": "IMG_20250811_171844.jpg",
+      "metodo": "lab_border_otsu_morph",
+      "iou": 0.670176,
+      "dice": 0.802522,
+      "precisao_pixel": 0.950827,
+      "revocacao_pixel": 0.694238,
+      "fg_ratio_pred": 0.199529,
+      "fg_ratio_gt": 0.273275
+    },
+    {
+      "imagem": "IMG_20250811_171711.jpg",
+      "metodo": "lab_border_otsu_morph",
+      "iou": 0.526192,
+      "dice": 0.689549,
+      "precisao_pixel": 0.637233,
+      "revocacao_pixel": 0.751224,
+      "fg_ratio_pred": 0.186167,
+      "fg_ratio_gt": 0.157918
+    },
+    {
+      "imagem": "IMG_20250811_171920.jpg",
+      "metodo": "lab_border_otsu_morph",
+      "iou": 0.493225,
+      "dice": 0.660617,
+      "precisao_pixel": 0.495035,
+      "revocacao_pixel": 0.992642,
+      "fg_ratio_pred": 0.443563,
+      "fg_ratio_gt": 0.221207
+    }
+  ]
+}

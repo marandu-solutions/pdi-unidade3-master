@@ -1,0 +1,42 @@
+{
+  "traditional": {
+    "abordagem": "traditional",
+    "dimensao": 34,
+    "total_indexadas": 500,
+    "total_consultas": 100,
+    "mAP": 0.2564,
+    "extracao_index_mediana_ms": 8.532,
+    "extracao_consulta_mediana_ms": 8.48,
+    "extracao_consulta_iqr_ms": 4.417,
+    "busca_faiss_mediana_ms": 0.0405,
+    "busca_faiss_iqr_ms": 0.0071,
+    "precision@1": 0.52,
+    "recall@1": 0.0104,
+    "precision@3": 0.4567,
+    "recall@3": 0.0274,
+    "precision@5": 0.418,
+    "recall@5": 0.0418,
+    "precision@10": 0.393,
+    "recall@10": 0.0786
+  },
+  "deep": {
+    "abordagem": "deep",
+    "dimensao": 384,
+    "total_indexadas": 500,
+    "total_consultas": 100,
+    "mAP": 0.858,
+    "extracao_index_mediana_ms": 22.801,
+    "extracao_consulta_mediana_ms": 22.813,
+    "extracao_consulta_iqr_ms": 0.336,
+    "busca_faiss_mediana_ms": 0.0675,
+    "busca_faiss_iqr_ms": 0.0089,
+    "precision@1": 0.97,
+    "recall@1": 0.0194,
+    "precision@3": 0.9567,
+    "recall@3": 0.0574,
+    "precision@5": 0.948,
+    "recall@5": 0.0948,
+    "precision@10": 0.95,
+    "recall@10": 0.19
+  }
+}

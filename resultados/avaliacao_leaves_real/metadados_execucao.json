@@ -1,0 +1,17 @@
+{
+  "dataset": "../data/leaves_real/index",
+  "images": 30,
+  "classes": 10,
+  "approaches": [
+    "traditional",
+    "deep"
+  ],
+  "python": "3.12.14 (main, Sep  1 2026, 14:09:38) [Clang 22.1.3 ]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "opencv": "5.1.0",
+  "elapsed_seconds": 55.681,
+  "images_per_second": 0.539,
+  "python_memory_peak_mb": 148.29,
+  "python_memory_current_mb": 143.66,
+  "note": "Memória medida por tracemalloc não inclui toda a memória nativa de PyTorch/OpenCV."
+}

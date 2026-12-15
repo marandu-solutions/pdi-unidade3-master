@@ -18,6 +18,8 @@ class TraditionalExtractor(FeatureExtractor):
     approach = "traditional"
     # 4 (Fronteira/Região) + 4 (Assinatura) + 7 (Hu) + 7 (Textura Estatística) + 12 (Coocorrência GLCM)
     _DIMENSION = 34
+    # Escalas calibradas pela ordem polinomial de cada momento de Hu para compressão suave sem descontinuidade em zero.
+    _HU_SCALES = np.array([1.0, 1e-3, 1e-4, 1e-4, 1e-7, 1e-5, 1e-7], dtype=np.float64)
 
     def __init__(
         self,
@@ -124,14 +126,10 @@ class TraditionalExtractor(FeatureExtractor):
         return l2_normalize(raw)
 
     def _extract_hu_moments(self, seg: SegmentationOutput) -> np.ndarray:
-        """Sete momentos invariantes de Hu com ajuste logarítmico (Slides 42–48)."""
+        """Sete momentos invariantes de Hu com compressão logarítmica suave e contínua (Slides 42–48)."""
         moments = cv2.moments(seg.mask, binaryImage=True)
         hu = cv2.HuMoments(moments).reshape(-1)
-        log_hu = np.where(
-            np.abs(hu) > 1e-10,
-            -np.sign(hu) * np.log10(np.abs(hu) + 1e-12),
-            0.0,
-        )
+        log_hu = np.sign(hu) * np.log10(1.0 + np.abs(hu) / self._HU_SCALES)
         return l2_normalize(log_hu)
 
     def _extract_statistical_texture(

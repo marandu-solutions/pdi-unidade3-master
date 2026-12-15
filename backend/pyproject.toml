@@ -17,6 +17,7 @@ dependencies = [
     "torchvision>=0.19",
     "transformers>=4.45",
     "faiss-cpu>=1.8",
+    "pyarrow>=18",
 ]
 
 [dependency-groups]

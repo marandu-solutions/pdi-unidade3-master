@@ -60,6 +60,33 @@ uv run python scripts/generate_smoke_dataset.py
 
 Pela interface Flutter, clique em **"Carregar Mini-Base Demo (20 imagens)"** (ou chame `POST /api/v1/collections/default/seed-smoke`) e faça buscas com as imagens de `data/sample_smoke_queries/`.
 
+### 4. Baixar e indexar o Banco Real de Folhas (PlantVillage + LeafNet75)
+
+A base real de folhas (fora do pacote de 15 MB do SIGAA) é obtida de forma determinística (`seed=42`) a partir do Hugging Face:
+- **Base multiclasse (CC0-1.0):** `https://huggingface.co/datasets/BrandonFors/Plant-Diseases-PlantVillage-Dataset` (10 classes curadas: 500 imagens em `data/leaves_real/index/` + 100 consultas externas `RF08` em `data/leaves_real/queries/`)
+- **Máscaras *ground truth* (segmentação IoU/Dice):** `https://huggingface.co/datasets/LeafNet75/Leaf-Segmentation-Dataset` (44 pares em `data/leaves_real/masks/`)
+
+```bash
+cd backend
+# 1) Baixar e organizar data/leaves_real/ (requer internet na primeira execução)
+uv run python scripts/prepare_leaves_dataset.py
+
+# 2) Com o servidor FastAPI ativo em 127.0.0.1:8000, indexar as 500 imagens em 'leaves_core'
+uv run python scripts/ingest_collection.py --collection leaves_core
+```
+
+No cliente Flutter (**OpticLab CBIR**), altere **Coleção ativa** para `leaves_core` e realize buscas com imagens inéditas de `data/leaves_real/queries/`.
+
+Para executar os experimentos dos 3 papéis sobre a base real:
+
+```bash
+cd backend
+uv run python ../experiments/avaliar_segmentacao_real.py
+uv run python ../experiments/benchmark_escalabilidade.py --sizes 50 200 500 1000 5000 --repeats 7 --output ../resultados/escalabilidade_leaves_real/benchmark_faiss.csv
+uv run python ../experiments/avaliacao_completa.py --dataset ../data/leaves_real/index --max-images 30 --output ../resultados/avaliacao_leaves_real
+uv run python ../experiments/avaliacao_recuperacao.py
+```
+
 ---
 
 ## Testes Automatizados

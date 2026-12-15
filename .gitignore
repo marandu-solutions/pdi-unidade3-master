@@ -10,6 +10,7 @@
 
 # Dados, índices e pesos pesados (proteção do limite de 15 MB do SIGAA)
 data/storage/
+data/leaves_real/
 *.faiss
 *.db
 *.sqlite

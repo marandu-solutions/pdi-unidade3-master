@@ -10,14 +10,38 @@ DINOv2 baixa os pesos do Hugging Face na primeira execução.
 from __future__ import annotations
 import argparse, csv, json, platform, statistics, sys, time, tracemalloc
 from pathlib import Path
-import cv2
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
+import app  # noqa: F401 - garante KMP_DUPLICATE_LIB_OK no macOS antes de torch/opencv
+import cv2
+import numpy as np
 from app.pdi import DinoV2Extractor, TraditionalExtractor, load_image_rgb, segment_object
 
 EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".webp", ".tif", ".tiff"}
+
+
+def _stratified_sample(paths: list[Path], max_images: int) -> list[Path]:
+    """Seleciona imagens distribuídas entre todas as subpastas de classe em round-robin."""
+    if max_images <= 0 or len(paths) <= max_images:
+        return paths
+    groups: dict[str, list[Path]] = {}
+    for p in paths:
+        groups.setdefault(p.parent.name, []).append(p)
+    selected: list[Path] = []
+    idx = 0
+    keys = sorted(groups)
+    while len(selected) < max_images:
+        added_any = False
+        for k in keys:
+            if idx < len(groups[k]):
+                selected.append(groups[k][idx])
+                added_any = True
+                if len(selected) >= max_images:
+                    break
+        if not added_any:
+            break
+        idx += 1
+    return selected
 
 def transform(img: np.ndarray, kind: str, level: float) -> np.ndarray:
     h, w = img.shape[:2]; center = (w / 2, h / 2)
@@ -66,7 +90,7 @@ def main():
     ap.add_argument('--skip-transformations',action='store_true')
     args=ap.parse_args(); args.output.mkdir(parents=True,exist_ok=True)
     paths=[p for p in sorted(args.dataset.rglob('*')) if p.is_file() and p.suffix.lower() in EXTS]
-    if args.max_images: paths=paths[:args.max_images]
+    if args.max_images: paths=_stratified_sample(paths, args.max_images)
     if not paths: raise SystemExit(f'Nenhuma imagem encontrada em {args.dataset}')
     extractors=load_extractors(args.approaches); rows=[]; segmentation=[]; baseline={}
     tracemalloc.start(); started=time.perf_counter()
