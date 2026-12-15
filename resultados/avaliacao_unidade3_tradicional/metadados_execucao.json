@@ -1,0 +1,16 @@
+{
+  "dataset": "data/sample_smoke",
+  "images": 20,
+  "classes": 4,
+  "approaches": [
+    "traditional"
+  ],
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "opencv": "4.13.0",
+  "elapsed_seconds": 12.25,
+  "images_per_second": 1.633,
+  "python_memory_peak_mb": 5.9,
+  "python_memory_current_mb": 1.41,
+  "note": "Memória medida por tracemalloc não inclui toda a memória nativa de PyTorch/OpenCV."
+}

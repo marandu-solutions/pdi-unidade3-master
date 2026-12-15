@@ -1,0 +1,30 @@
+[project]
+name = "cbir-backend"
+version = "0.1.0"
+description = "Motor PDI (tradicional + DINOv2) e recuperacao vetorial FAISS para o projeto de PDI (TAD0018/UFRN)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "pydantic-settings>=2.6",
+    "numpy>=1.26,<3",
+    "scipy>=1.13",
+    "opencv-python-headless>=4.10",
+    "scikit-image>=0.24",
+    "pillow>=10.4",
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "transformers>=4.45",
+    "faiss-cpu>=1.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

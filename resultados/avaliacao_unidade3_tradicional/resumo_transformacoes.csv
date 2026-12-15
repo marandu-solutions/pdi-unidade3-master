@@ -1,0 +1,10 @@
+﻿abordagem,transformacao,similaridade_media,similaridade_min,similaridade_max,amostras
+traditional,escala,0.945806,0.714487,0.999629,100
+traditional,translacao,0.919303,0.71181,0.99974,80
+traditional,rotacao,0.965809,0.726124,1.0,100
+traditional,espelhamento,1.0,1.0,1.0,20
+traditional,cisalhamento,0.88993,0.712374,0.998539,80
+traditional,brilho,0.948862,0.694642,0.999708,80
+traditional,contraste,0.952028,0.721993,0.999788,80
+traditional,textura_gaussiana,0.899333,0.660113,0.99814,80
+traditional,textura_desfoque,0.94401,0.713413,0.99989,60
